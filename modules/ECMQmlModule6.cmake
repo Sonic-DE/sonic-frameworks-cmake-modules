@@ -87,14 +87,19 @@ function(ecm_add_qml_module ARG_TARGET)
 
     # make qmlimportscanner also find QML modules installed
     # outside of the Qt prefix
-    if(IS_DIRECTORY "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
-        list(APPEND _import_paths "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
+    # The first path with a module wins: this build's own modules, then the packages
+    # it builds against, and only then an older copy in the install prefix.
+    if(QT_QML_OUTPUT_DIRECTORY)
+        list(APPEND _import_paths "${QT_QML_OUTPUT_DIRECTORY}")
     endif()
     foreach(_prefix ${CMAKE_PREFIX_PATH})
         if(IS_DIRECTORY "${_prefix}/${KDE_INSTALL_QMLDIR}")
             list(APPEND _import_paths "${_prefix}/${KDE_INSTALL_QMLDIR}")
         endif()
     endforeach()
+    if(IS_DIRECTORY "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
+        list(APPEND _import_paths "${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
+    endif()
     list(APPEND _arguments IMPORT_PATH ${_import_paths})
 
     list(APPEND _arguments ${ARG_UNPARSED_ARGUMENTS})
