@@ -2,7 +2,7 @@
 
 Sonic Frameworks CMake Modules is the shared build toolkit that puts SonicDE's programs and files in the right places on your system.
 
-## Unreleased
+## 6.33.0 (2026-12-29)
 
 - SonicDE now builds on systems that also have parts of Qt 5 installed, such as FreeBSD and GhostBSD: the build toolkit only ever looks for Qt 6.
 - When SonicDE is built from source, each part now uses the SonicDE interface components built alongside it, instead of KDE's copies installed on the system, and the build works on systems without KDE.
