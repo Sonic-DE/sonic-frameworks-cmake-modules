@@ -432,6 +432,7 @@ Since 5.64.0.
 cmake_policy(VERSION 3.16)
 
 include(GenerateExportHeader)
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
 
 # helper method
 function(_ecm_geh_generate_hex_number _var_name _version)
@@ -902,4 +903,5 @@ function(ecm_generate_export_header target)
         ${_include_guard_name_args}
         CUSTOM_CONTENT_FROM_VARIABLE _output
     )
+    _ecm_record_generated_file("${ARGS_EXPORT_FILE_NAME}")
 endfunction()

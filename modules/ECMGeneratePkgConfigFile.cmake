@@ -93,6 +93,8 @@ Since 1.3.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 function(ECM_GENERATE_PKGCONFIG_FILE)
   set(options INSTALL)
   set(oneValueArgs BASE_NAME LIB_NAME FILENAME_VAR INCLUDE_INSTALL_DIR LIB_INSTALL_DIR DESCRIPTION URL)
@@ -253,6 +255,7 @@ Requires: ${PKGCONFIG_TARGET_DEPS}
     )
   endif()
   file(WRITE ${PKGCONFIG_FILENAME} "${PKGCONFIG_CONTENT}")
+  _ecm_record_generated_file("${PKGCONFIG_FILENAME}")
 
   if(EGPF_INSTALL)
     if(CMAKE_SYSTEM_NAME MATCHES "FreeBSD")

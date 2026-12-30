@@ -152,6 +152,8 @@ Since 5.68.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 set(_ECM_QT_DECLARE_LOGGING_CATEGORY_TEMPLATE_CPP "${CMAKE_CURRENT_LIST_DIR}/ECMQtDeclareLoggingCategory.cpp.in")
 set(_ECM_QT_DECLARE_LOGGING_CATEGORY_TEMPLATE_H   "${CMAKE_CURRENT_LIST_DIR}/ECMQtDeclareLoggingCategory.h.in")
 
@@ -276,6 +278,7 @@ function(ecm_qt_declare_logging_category sources_var)
 
     configure_file("${_ECM_QT_DECLARE_LOGGING_CATEGORY_TEMPLATE_CPP}" "${cpp_filename}")
     configure_file("${_ECM_QT_DECLARE_LOGGING_CATEGORY_TEMPLATE_H}" "${ARG_HEADER}")
+    _ecm_record_generated_file("${cpp_filename}" "${ARG_HEADER}")
 
     if(TARGET ${sources_var})
         target_sources(${sources_var} PRIVATE ${cpp_filename} "${ARG_HEADER}")
@@ -378,6 +381,7 @@ function(ecm_qt_install_logging_categories)
         OUTPUT ${ARGS_FILE}
         CONTENT ${_categories_content}
     )
+    _ecm_record_generated_file("${ARGS_FILE}")
 
     set(_renamed_cats_file)
     if (_renamed_categories)
@@ -408,6 +412,7 @@ function(ecm_qt_install_logging_categories)
             OUTPUT ${_renamed_cats_file}
             CONTENT ${_renamed_cats_content}
         )
+        _ecm_record_generated_file("${_renamed_cats_file}")
     endif()
 
     # install files

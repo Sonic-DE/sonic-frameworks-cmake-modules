@@ -151,6 +151,8 @@ Since pre-1.0.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 function(ECM_GENERATE_HEADERS camelcase_forwarding_headers_var)
     set(options)
     set(oneValueArgs ORIGINAL HEADER_EXTENSION OUTPUT_DIR PREFIX SHARED_PREFIX REQUIRED_HEADERS COMMON_HEADER RELATIVE)
@@ -252,6 +254,7 @@ function(ECM_GENERATE_HEADERS camelcase_forwarding_headers_var)
                 endif()
                 file(WRITE ${FANCY_HEADER_FILE} "${_content}")
             endif()
+            _ecm_record_generated_file("${FANCY_HEADER_FILE}")
             list(APPEND ${camelcase_forwarding_headers_var} "${FANCY_HEADER_FILE}")
             if (prefix)
                 # Build-local convenience forwarding header, for namespaced headers, e.g. kparts/part.h
@@ -267,6 +270,7 @@ function(ECM_GENERATE_HEADERS camelcase_forwarding_headers_var)
                     file(RELATIVE_PATH _actualheader_relative "${EGH_OUTPUT_DIR}/${buildoriginalprefix}" "${_actualheader}")
                     file(WRITE ${REGULAR_HEADER_NAME} "#include \"${_actualheader_relative}\" // IWYU pragma: export\n")
                 endif()
+                _ecm_record_generated_file("${REGULAR_HEADER_NAME}")
             endif()
         endforeach()
 
@@ -281,6 +285,7 @@ function(ECM_GENERATE_HEADERS camelcase_forwarding_headers_var)
             get_filename_component(_base ${_header} NAME)
             file(APPEND ${COMMON_HEADER} "#include \"${_base}\"\n")
         endforeach()
+        _ecm_record_generated_file("${COMMON_HEADER}")
         list(APPEND ${camelcase_forwarding_headers_var} "${COMMON_HEADER}")
     endif()
 

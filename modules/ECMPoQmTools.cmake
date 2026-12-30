@@ -85,6 +85,7 @@ Since pre-1.0.0.
 cmake_policy(VERSION 3.16)
 
 include(${CMAKE_CURRENT_LIST_DIR}/QtVersionOption.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake)
 option(KF_SKIP_PO_PROCESSING "Skip processing of po files" OFF)
 
 # Copied from FindGettext.cmake
@@ -122,6 +123,7 @@ function(ecm_create_qm_loader sourcesvar_or_target catalog_name)
         ${QM_LOADER_CPP_FILE}
         @ONLY
     )
+    _ecm_record_generated_file("${QM_LOADER_CPP_FILE}")
     if (TARGET ${sourcesvar_or_target})
         target_sources(${sourcesvar_or_target} PRIVATE ${QM_LOADER_CPP_FILE})
     else()

@@ -21,6 +21,7 @@ install(FILES
     ECMFindModuleHelpers.cmake
     ECMFindQmlModule.cmake
     ECMFindQmlModule.cmake.in
+    ecm_generated_file_tracking.cmake
     ECMGenerateDBusServiceFile.cmake
     ECMGenerateExportHeader.cmake
     ECMGenerateHeaders.cmake

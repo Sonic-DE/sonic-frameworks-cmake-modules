@@ -107,6 +107,7 @@ include(CMakePackageConfigHelpers)
 # save the location of the header template while CMAKE_CURRENT_LIST_DIR
 # has the value we want
 set(_ECM_SETUP_VERSION_HEADER_TEMPLATE "${CMAKE_CURRENT_LIST_DIR}/ECMVersionHeader.h.in")
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
 
 function(ecm_setup_version _version)
     set(options )
@@ -226,6 +227,7 @@ function(ecm_setup_version _version)
         )
 
         configure_file("${_ECM_SETUP_VERSION_HEADER_TEMPLATE}" "${ESV_VERSION_HEADER}")
+        _ecm_record_generated_file("${ESV_VERSION_HEADER}")
     endif()
 
     if(ESV_PACKAGE_VERSION_FILE)
@@ -233,6 +235,7 @@ function(ecm_setup_version _version)
             set(ESV_COMPATIBILITY AnyNewerVersion)
         endif()
         write_basic_package_version_file("${ESV_PACKAGE_VERSION_FILE}" VERSION ${_version} COMPATIBILITY ${ESV_COMPATIBILITY})
+        _ecm_record_generated_file("${ESV_PACKAGE_VERSION_FILE}")
     endif()
 
     if(should_set_prefixed_vars)
