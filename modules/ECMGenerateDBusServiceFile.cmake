@@ -58,6 +58,8 @@ Since 5.73.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 function(ecm_generate_dbus_service_file)
     set(options)
     set(oneValueArgs EXECUTABLE NAME SYSTEMD_SERVICE DESTINATION RENAME)
@@ -98,6 +100,7 @@ Exec=${_exec}
     if (ARG_SYSTEMD_SERVICE)
         file(APPEND ${_service_file} "SystemdService=${ARG_SYSTEMD_SERVICE}\n")
     endif()
+    _ecm_record_generated_file("${_service_file}")
 
     if (ARG_RENAME)
         install(FILES ${_service_file} DESTINATION ${ARG_DESTINATION} RENAME ${ARG_RENAME})

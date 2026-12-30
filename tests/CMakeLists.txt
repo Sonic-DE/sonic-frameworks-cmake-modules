@@ -297,3 +297,11 @@ set(ECMGenerateDBusServiceFileTest_EXTRA_OPTIONS
 add_test_macro(ECMGenerateDBusServiceFileTest
     ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_BINARY_DIR}/ECMGenerateDBusServiceFileTest/check_tree.cmake"
 )
+
+add_test(NAME ECMGeneratedFileTrackingTest
+    COMMAND ${CMAKE_COMMAND}
+        "-DSRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}/ECMGeneratedFileTrackingTest"
+        "-DECM_MODULE_DIR=${CMAKE_SOURCE_DIR}/modules"
+        "-DTEST_WORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/ECMGeneratedFileTrackingTest"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/ECMGeneratedFileTrackingTest/run_test.cmake"
+)

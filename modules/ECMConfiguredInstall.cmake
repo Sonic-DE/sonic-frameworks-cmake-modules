@@ -33,6 +33,8 @@ Since 5.73.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 function(ecm_install_configured_files)
     set(options COPYONLY ESCAPE_QUOTES @ONLY)
     set(oneValueArgs DESTINATION COMPONENT)
@@ -70,6 +72,7 @@ function(ecm_install_configured_files)
         endif()
 
         configure_file(${_input} ${_out_file} ${_configure_args})
+        _ecm_record_generated_file("${_out_file}")
 
         if (DEFINED ARGS_COMPONENT)
             set(_component COMPONENT ${ARGS_COMPONENT})

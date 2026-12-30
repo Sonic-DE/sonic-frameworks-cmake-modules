@@ -38,6 +38,8 @@ Since 5.38.0.
 
 cmake_policy(VERSION 3.16)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ecm_generated_file_tracking.cmake")
+
 set(MODULES_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 function(ecm_find_qmlmodule MODULE_NAME)
@@ -49,6 +51,7 @@ function(ecm_find_qmlmodule MODULE_NAME)
 
     set(GENMODULE "${MODULE_NAME}-QMLModule")
     configure_file("${MODULES_DIR}/ECMFindQmlModule.cmake.in" "Find${GENMODULE}.cmake" @ONLY)
+    _ecm_record_generated_file("${CMAKE_CURRENT_BINARY_DIR}/Find${GENMODULE}.cmake")
     set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_BINARY_DIR}" ${CMAKE_MODULE_PATH})
     find_package(${GENMODULE} ${ARGN})
 
